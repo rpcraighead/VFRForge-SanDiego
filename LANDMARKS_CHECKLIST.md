@@ -18,7 +18,7 @@ Legend: `[ ]` Not started | `[~]` In progress | `[x]` Exported & verified in XP1
 | [x] | **Scripps Pier** *(La Jolla Shores)* | `32.8669, -117.2540` | 2K PBR (Blender + XP12) | 330 m coastal research pier & pump house — live in `+32-118.dsf` |
 | [x] | **SeaWorld Skytower** *(Mission Bay)* | `32.7656, -117.2292` | 2K PBR (Blender + XP12) | 320 ft turquoise/white observation spire & rotating gondola — live in `+32-118.dsf` |
 | [x] | **Del Mar Racetrack Grandstand** | `32.9765, -117.2623` | 2K PBR (Blender + XP12) | North County coastal VFR reporting point — live in `+32-118.dsf` |
-| [~] | **Old Point Loma Lighthouse** *(covered by KSAN scenery)* | `32.6717, -117.2411` | Skipped (KSAN) | Left to `KSAN_San_Diego_Int'l` (no overlap) |
+| [x] | **Old Point Loma Lighthouse** | `32.6717, -117.2411` | 2K PBR (`BayTour_Optional`) | Live in modular `SanDiego_VFR_BayTour_Optional` (skip if using custom `KSAN`) |
 
 ---
 
@@ -27,17 +27,17 @@ Legend: `[ ]` Not started | `[~]` In progress | `[x]` Exported & verified in XP1
 
 | Status | Landmark | Approx. Lat, Lon | Track | VFR Significance |
 | :---: | :--- | :--- | :--- | :--- |
-| [ ] | **San Diego–Coronado Bridge** | `32.6897, -117.1525` | Track B (Blender spline + Artcraft PBR) | Iconic curved bay bridge; include deck lights + aviation obstruction lights |
-| [ ] | **USS Midway Museum** *(Navy Pier)* | `32.7137, -117.1751` | Track A (Artcraft + Blender) | Prominent waterfront hero landmark on KSAN/KNZY Bay Tour |
-| [ ] | **Hotel del Coronado** | `32.6808, -117.1784` | Track A (Artcraft + Blender) | Signature red-roofed beachfront landmark right off KNZY |
-| [ ] | **Petco Park** | `32.7073, -117.1566` | Track A (Artcraft + Blender) | Prominent downtown stadium on KSAN RWY 27 approach |
-| [ ] | **San Diego Convention Center** | `32.7068, -117.1631` | Track B (Blender + Artcraft sails/PBR) | Distinctive white sail-roof waterfront landmark |
-| [ ] | **SeaWorld Skytower & Mission Bay** | `32.7654, -117.2266` | Track B (Blender + obstruction strobe) | Tall Mission Bay VFR tower immediately north of KSAN |
-| [ ] | **Balboa Park — California Tower** | `32.7315, -117.1522` | Track A (Artcraft + Blender) | Distinctive dome/bell tower directly under KSAN RWY 27 final |
-| [ ] | **Ocean Beach Pier** | `32.7495, -117.2546` | Track B (Blender + Artcraft PBR) | Coastal VFR checkpoint near KSAN departure |
-| [ ] | **Crystal Pier** *(Pacific Beach)* | `32.7963, -117.2564` | Track B (Blender + Artcraft PBR) | Coastal VFR reference |
-| [ ] | **Scripps Pier** *(La Jolla)* | `32.8669, -117.2557` | Track B (Blender + Artcraft PBR) | Coastal VFR reference south of Torrey Pines |
-| [ ] | **Del Mar Racetrack** | `32.9756, -117.2623` | Track A/B | Major North County coastal VFR reporting point (KCRQ / Coastal Route) |
+| [x] | **San Diego–Coronado Bridge** | `32.6897, -117.1525` | 2K PBR (`BayTour_Optional`) | 3.4 km curved 200 ft sky-blue steel bay bridge — live in `SanDiego_VFR_BayTour_Optional` (1,168 tris) |
+| [x] | **USS Midway Museum** *(Navy Pier)* | `32.7137, -117.1751` | 2K PBR (`BayTour_Optional`) | 296 m CV-41 aircraft carrier + deck jets — live in `SanDiego_VFR_BayTour_Optional` (488 tris) |
+| [x] | **Hotel del Coronado** | `32.6809, -117.1784` | 2K PBR (`BayTour_Optional`) | 1888 Queen Anne Victorian red-turret resort — live in `SanDiego_VFR_BayTour_Optional` (412 tris) |
+| [x] | **Petco Park & Western Metal Supply Co.** | `32.7073, -117.1566` | 2K PBR Batch 2 (Blender + XP12) | Prominent downtown ballpark on KSAN RWY 27 approach — live in `+32-118.dsf` (410 tris) |
+| [x] | **San Diego Convention Center (Sails Pavilion)** | `32.7068, -117.1631` | 2K PBR Batch 2 (Blender + XP12) | 5 soaring white tensile waterfront sails — live in `+32-118.dsf` (370 tris) |
+| [x] | **SeaWorld Skytower & Mission Bay** | `32.7656, -117.2292` | 2K PBR (Blender + XP12) | 320 ft Mission Bay VFR tower immediately north of KSAN — live in `+32-118.dsf` |
+| [x] | **Balboa Park — California Tower & Dome** | `32.7315, -117.1523` | 2K PBR Batch 2 (Blender + XP12) | 60 m polychrome dome & bell tower directly under KSAN RWY 27 final — live in `+32-118.dsf` (538 tris) |
+| [x] | **Ocean Beach Pier (600 m T-Pier)** | `32.7495, -117.2546` | 2K PBR Batch 2 (Blender + XP12) | Iconic T-shaped coastal VFR checkpoint on KSAN RWY 27 departure — live in `+32-118.dsf` (982 tris) |
+| [x] | **Crystal Pier & Cottages** *(Pacific Beach)* | `32.7963, -117.2564` | 2K PBR Batch 2 (Blender + XP12) | 266 m surf pier lined with white & blue Cape Cod cottages — live in `+32-118.dsf` (766 tris) |
+| [x] | **Scripps Pier** *(La Jolla)* | `32.8669, -117.2540` | 2K PBR (Blender + XP12) | 330 m coastal VFR reference south of Torrey Pines — live in `+32-118.dsf` |
+| [x] | **Del Mar Racetrack** | `32.9765, -117.2623` | 2K PBR (Blender + XP12) | Major North County coastal VFR reporting point (KCRQ / Coastal Route) — live in `+32-118.dsf` |
 | [ ] | **Oceanside Pier** *(+33-118)* | `33.1930, -117.3872` | Track B (Blender + Artcraft PBR) | Coastal VFR reference near KOKB / Camp Pendleton |
 
 ---

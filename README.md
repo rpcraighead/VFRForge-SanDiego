@@ -1,52 +1,73 @@
 # VFRForge — San Diego VFR Landmarks & Open-Source X-Plane 12 Scenery
 
-Open-source, clean-room **X-Plane 12** VFR landmarks and automated **USGS 3DEP LiDAR LoD 2.2** building pre-processor (**VFRForge**), built for real-world VFR pilots and designed to pair cleanly with **Ortho4XP 1.40 (XP12 water)** and **simHeaven X-World America**.
+[![Validate VFRForge Scenery Pack](https://github.com/rpcraighead/VFRForge-SanDiego/actions/workflows/validate_scenery.yml/badge.svg)](https://github.com/rpcraighead/VFRForge-SanDiego/actions/workflows/validate_scenery.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Licensed under the **Apache License, Version 2.0** (see [LICENSE](LICENSE), [NOTICE](NOTICE), and [CONTRIBUTING.md](CONTRIBUTING.md)).
+Open-source, 100% clean-room **X-Plane 12** FAA TAC VFR landmarks (**16 hero models**) and automated **USGS 3DEP 1m LiDAR LoD 2.2** building generator (**VFRForge**), built by a CFI / SAR pilot & cybersecurity/AI engineer for real-world VFR pilots and designed to pair cleanly with **Ortho4XP 1.40 (XP12 water)** and **simHeaven X-World America**.
+
+- **AI Coding Agent Playbook (Antigravity / Claude Code / Codex):** [docs/AI_AGENT_PROMPTS.md](docs/AI_AGENT_PROMPTS.md)
+- **X-Plane.org Community Launch Post:** [docs/XPLANE_ORG_FORUM_POST.md](docs/XPLANE_ORG_FORUM_POST.md)
+- **Full Build Log & Video Script:** [docs/VIDEO_DEVLOG.md](docs/VIDEO_DEVLOG.md)
+- **Contributor & Clean-Room Guidelines:** [CONTRIBUTING.md](CONTRIBUTING.md) | [LICENSE](LICENSE) | [NOTICE](NOTICE)
 
 ---
 
-## Showcase (Blender 4.2 Cycles Renders)
+## Showcase (Blender 4.2 Cycles Renders — All 16 Hero Landmarks Included as `.blend` + XP12 OBJ8)
 
-### San Diego California Temple (I-5 / La Jolla Village Dr — 4K PBR, 3,982 tris)
+### 1. San Diego California Temple (I-5 / La Jolla Village Dr — 4K PBR, 3,982 tris)
 Measured directly from 180,928 public-domain USGS 3DEP LiDAR points (`32.866389, -117.228694`, W→E `94.15°` True, 40.18 m tower spacing, East spire + gold Angel Moroni 61.9 m).
 
 | Daytime (4K Marblecrete PBR) | Night Illumination (`_LIT` + Obstruction Lights) |
 | :---: | :---: |
 | ![San Diego Temple Day](docs/images/temple_blender_day.png) | ![San Diego Temple Night](docs/images/temple_blender_night.png) |
 
-### Snapdragon Stadium (Mission Valley — 4K PBR, 964 tris)
+### 2. Snapdragon Stadium (Mission Valley — 4K PBR, 964 tris)
 Replaces demolished Qualcomm Stadium with Gensler's open-air asymmetric SDSU bowl, 6 forward-leaning LED light masts, V-braced steel diagrid legs, dual diagonal videoboards, and standalone concourse pavilions.
 
 | Daytime (4K PBR) | Game Night (`_LIT` + Floodlights) |
 | :---: | :---: |
 | ![Snapdragon Stadium Day](docs/images/snapdragon_blender_day.png) | ![Snapdragon Stadium Night](docs/images/snapdragon_blender_night.png) |
 
-### La Jolla, Mission Bay & North County VFR Pack (5 Non-Overlapping Heroes)
-Includes **UCSD Geisel Library**, **Mt. Soledad Veterans Memorial Cross**, **Scripps Pier (330 m)**, **SeaWorld Skytower (320 ft)**, and **Del Mar Racetrack Grandstand** *(leaves Hotel del Coronado & Point Loma Lighthouse untouched for custom `KSAN` packs)*.
+### 3. La Jolla, Mission Bay & North County Coastal Pack (5 Non-Overlapping Heroes)
+**UCSD Geisel Library**, **Mt. Soledad Veterans Memorial Cross**, **Scripps Pier (330 m)**, **SeaWorld Skytower (320 ft)**, and **Del Mar Racetrack Grandstand**.
 
 ![San Diego 5-Pack Landmarks](docs/images/sd_vfr_5pack_blender.png)
 
+### 4. Downtown, KSAN RWY 27 Approach & Coastal TAC Heroes (5 More Non-Overlapping Heroes)
+**Balboa Park California Tower & Polychrome Dome** (directly under KSAN RWY 27 final), **Petco Park & Western Metal Supply Co.**, **San Diego Convention Center Sails Pavilion**, **Ocean Beach Pier (600 m T-Pier)**, and **Crystal Pier & Cape Cod Cottages**.
+
+![San Diego Batch 2 TAC Heroes](docs/images/sd_vfr_batch2_blender.png)
+
+### 5. Optional San Diego Bay Tour Pack (`SanDiego_VFR_BayTour_Optional` — 4 Iconic Bay Heroes)
+For pilots **without** custom `KSAN` / `KNZY` airport sceneries: **USS Midway Museum (CV-41)**, **San Diego–Coronado Bridge (3.4 km curved 200 ft span)**, **Hotel del Coronado (1888)**, and **Old Point Loma Lighthouse (1855)**.
+
+![San Diego Bay Tour Optional Heroes](docs/images/sd_vfr_baytour_blender.png)
+
 ---
 
-## What's Included in `+32-118.dsf`
+## Modular Two-Pack Architecture (`+32-118.dsf`)
 
-1. **7 Hero San Diego VFR Landmarks** — Native X-Plane 12 OBJ8 + PBR (`_NML` normal/metalness/roughness) + `_LIT` night maps + aviation obstruction lights, plus ready-to-edit **Blender 4.2 LTS** `.blend` & Wavefront `.obj` sources in `blender_src/`.
-2. **`VFRForge` 4×4 km LiDAR LoD 2.2 Slice (UTC / La Jolla / UCSD)** — **5,719 reconstructed buildings** (3,827 pitched hipped-roof SoCal homes + 1,892 parapet/HVAC commercial towers) driven by 1.0 m USGS 3DEP LiDAR heights, ortho roof-color matching (terracotta Spanish tile, shingle, white TPO, gravel, solar), baked eave/ground AO, exact Ortho4XP mesh clamping, batched into 16 × 1 km² draw-call chunks.
+1. **`scenery_pack/SanDiego_VFR_Landmarks/` (Core — Safe for Everyone):**
+   - **12 Non-Overlapping Hero San Diego TAC Landmarks** (zero conflict with custom `KSAN` or `KNZY`).
+   - **`VFRForge` 4×4 km LiDAR LoD 2.2 Slice (UTC / La Jolla / UCSD)** — **5,719 reconstructed buildings** (3,827 pitched hipped-roof SoCal homes + 1,892 flat parapet/HVAC commercial towers) driven by 1.0 m USGS 3DEP LiDAR heights, ortho roof-color matching (terracotta Spanish tile, dark shingle, white TPO, gravel, solar), exact Ortho4XP mesh clamping, batched into 16 × 1 km² draw-call chunks.
+2. **`scenery_pack/SanDiego_VFR_BayTour_Optional/` (Optional Bay Tour — For Pilots Without Custom KSAN/KNZY):**
+   - **USS Midway Museum (CV-41)**, **San Diego–Coronado Bridge**, **Hotel del Coronado**, and **Old Point Loma Lighthouse**.
 
 ---
 
 ## Quick Install (X-Plane 12)
 
-1. Copy (or symlink/junction) `scenery_pack/SanDiego_VFR_Landmarks/` into `X-Plane 12/Custom Scenery/SanDiego_VFR_Landmarks/`.
-2. Place it in `Custom Scenery/scenery_packs.ini` **below** custom airports / `*GLOBAL_AIRPORTS*` and **above** `simHeaven_X-World_America-*` and `zOrtho4XP_*`:
+1. Copy (or symlink/junction) `scenery_pack/SanDiego_VFR_Landmarks/` into `X-Plane 12/Custom Scenery/`.
+2. *(Optional — if you do NOT own custom `KSAN` / `KNZY` scenery)* also copy `scenery_pack/SanDiego_VFR_BayTour_Optional/` into `X-Plane 12/Custom Scenery/`.
+3. Place them in `Custom Scenery/scenery_packs.ini` **below** custom airports / `*GLOBAL_AIRPORTS*` and **above** `simHeaven_X-World_America-*` and `zOrtho4XP_*`:
 
 ```ini
 SCENERY_PACK Custom Scenery/KNZY_Naval_Base_Coronado/
 SCENERY_PACK Custom Scenery/KSAN_San_Diego_Int'l/
-SCENERY_PACK Custom Scenery/KSEE/
 SCENERY_PACK *GLOBAL_AIRPORTS*
 SCENERY_PACK Custom Scenery/SanDiego_VFR_Landmarks/
+# Optional (enable if you don't use custom KSAN/KNZY bay landmarks):
+# SCENERY_PACK Custom Scenery/SanDiego_VFR_BayTour_Optional/
 SCENERY_PACK Custom Scenery/simHeaven_X-World_America-0-exclusions/
 ...
 SCENERY_PACK Custom Scenery/zOrtho4XP_+32-118/
@@ -54,9 +75,9 @@ SCENERY_PACK Custom Scenery/zOrtho4XP_+32-118/
 
 ---
 
-## Run `VFRForge` on Your Own City (Crowdsourced Reality)
+## Crowdsource Your Local Area with `VFRForge` + AI Coding Agents
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete guide to running `VFRForge` on any US metro area with public USGS 3DEP LiDAR or submitting a Blender/Artcraft hero landmark PR:
+Want to build your own local airport's FAA TAC landmarks and LiDAR buildings? See **[docs/AI_AGENT_PROMPTS.md](docs/AI_AGENT_PROMPTS.md)** for copy-paste prompts for **Google Antigravity**, **Claude Code**, and **OpenAI Codex**, or run the CLI directly:
 
 ```powershell
 python -m venv .venv
@@ -67,10 +88,13 @@ python -m venv .venv
 
 # Build regional PBR atlas, batched LoD 2.2 XP12 OBJ8 chunks, and compiled DSF
 .\.venv\Scripts\python.exe tools/vfrforge_build.py
+
+# Validate 0 missing textures, OBJ8 headers, and clean-room rules before opening a PR
+.\.venv\Scripts\python.exe tools/validate_scenery.py
 ```
 
 ---
 
-## Clean-Room & Licensing
+## Strict Clean-Room & Zero-Copyright-Infringement Policy
 
-All models, textures, and code are original works licensed under **Apache-2.0**. Public-domain **USGS 3DEP LiDAR** and **OpenStreetMap** geographic data are used strictly as real-world dimensional references. No commercial flight simulator meshes or textures are included or used as derivative sources.
+All models, textures, and code in this repository are **100% original works licensed under Apache-2.0**. Public-domain **USGS 3DEP LiDAR** and **OpenStreetMap** geographic footprints are used strictly as real-world dimensional references. **Never** extract, convert, trace, or copy assets from MSFS, Orbx, Google Earth/Maps 3D photogrammetry, Apple Maps, or any commercial scenery pack. Every PR is automatically checked by GitHub Actions CI ([tools/validate_scenery.py](tools/validate_scenery.py)).

@@ -857,6 +857,11 @@ def main():
         "objects/SD_Scripps_Pier.obj",
         "objects/SD_SeaWorld_Skytower.obj",
         "objects/SD_Del_Mar_Racetrack.obj",
+        "objects/SD_Balboa_California_Tower.obj",
+        "objects/SD_Petco_Park.obj",
+        "objects/SD_Convention_Center.obj",
+        "objects/SD_Ocean_Beach_Pier.obj",
+        "objects/SD_Crystal_Pier.obj",
     ]
     obj_placements = [
         (TEMPLE_LON, TEMPLE_LAT, TEMPLE_HDG, 0),          # San Diego California Temple (I-5 / UTC)
@@ -866,6 +871,11 @@ def main():
         (-117.254000, 32.866940, 15.0, 4),                # Scripps Pier (285 deg WNW into Pacific)
         (-117.229170, 32.765560, 0.0, 5),                 # SeaWorld Skytower (Mission Bay)
         (-117.262300, 32.976500, 22.0, 6),                # Del Mar Racetrack Grandstand (North County Coast)
+        (-117.152300, 32.731530, 0.0, 7),                 # Balboa Park California Tower & Dome (KSAN RWY 27 final)
+        (-117.156600, 32.707300, 18.0, 8),                # Petco Park & Western Metal Supply Co. (East Village)
+        (-117.163100, 32.706800, 130.0, 9),               # San Diego Convention Center Sails Pavilion (Bayfront)
+        (-117.254600, 32.749500, 170.0, 10),              # Ocean Beach Pier (600 m T-pier, KSAN RWY 27 dep)
+        (-117.256400, 32.796300, 175.0, 11),              # Crystal Pier & Cape Cod Cottages (Pacific Beach)
     ]
 
     total_tris = 0
@@ -909,7 +919,14 @@ def main():
         f.write("PROPERTY sim/exclude_for -117.245100/32.839500/-117.244300/32.840200\n")
         f.write("PROPERTY sim/exclude_obj -117.229700/32.765100/-117.228600/32.766000\n")
         f.write("PROPERTY sim/exclude_obj -117.263600/32.975600/-117.261000/32.977300\n")
-        f.write("PROPERTY sim/exclude_fac -117.263600/32.975600/-117.261000/32.977300\n\n")
+        f.write("PROPERTY sim/exclude_fac -117.263600/32.975600/-117.261000/32.977300\n")
+        # Tight exclusions for Batch 2 TAC landmarks (Balboa Tower, Petco Park, Convention Center)
+        f.write("PROPERTY sim/exclude_obj -117.152800/32.731100/-117.151800/32.731900\n")
+        f.write("PROPERTY sim/exclude_fac -117.152800/32.731100/-117.151800/32.731900\n")
+        f.write("PROPERTY sim/exclude_obj -117.158000/32.706100/-117.155200/32.708500\n")
+        f.write("PROPERTY sim/exclude_fac -117.158000/32.706100/-117.155200/32.708500\n")
+        f.write("PROPERTY sim/exclude_obj -117.165600/32.705200/-117.160600/32.708400\n")
+        f.write("PROPERTY sim/exclude_fac -117.165600/32.705200/-117.160600/32.708400\n\n")
         for od in obj_defs:
             f.write(f"OBJECT_DEF {od}\n")
         f.write("\n")
