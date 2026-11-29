@@ -43,14 +43,27 @@ For pilots **without** custom `KSAN` / `KNZY` airport sceneries: **USS Midway Mu
 
 ![San Diego Bay Tour Optional Heroes](docs/images/sd_vfr_baytour_blender.png)
 
+### 6. Regional GA Airport Enhancement Proof-of-Concept: Ramona Airport (`KRNM`)
+Built in a single AI-assisted session using **Prompt 5** ([docs/AI_AGENT_PROMPTS.md](docs/AI_AGENT_PROMPTS.md)), **3.37M USGS 3DEP LiDAR points**, FAA *"From the Flight Deck"* + *"Outside the Cockpit"* visual study, and **surgical 12/292 Gateway exclusions** (preserving 280/292 Gateway objects + all runways/taxiways + **AEP Overlays** intact!). Includes **11 custom hero buildings** on a shared 4K procedural PBR/NML/LIT atlas: Control Tower, CAL FIRE Air Attack Base (twin signal-red Phos-Chek tanks, vertical bulk silo, forest-green loading canopy, Mix Plant, Ops HQ, Apparatus Hangar), Classic Rotors Museum, West Hangars, and South FBO (Pacific Executive Aviation).
+
+| Ramona Control Tower (Day 4K PBR) | CAL FIRE Air Attack Base & Classic Rotors (Day 4K PBR) |
+| :---: | :---: |
+| ![KRNM Control Tower Day](docs/images/krnm/01_day_control_tower_closeup.png) | ![KRNM CAL FIRE Base Day](docs/images/krnm/02_day_calfire_air_attack_base.png) |
+
+| Ramona Control Tower (Night `_LIT`) | CAL FIRE Base & Classic Rotors (Night `_LIT`) |
+| :---: | :---: |
+| ![KRNM Control Tower Night](docs/images/krnm/07_night_control_tower_lit.png) | ![KRNM CAL FIRE Base Night](docs/images/krnm/08_night_calfire_and_museum_lit.png) |
+
 ---
 
-## Modular Two-Pack Architecture (`+32-118.dsf`)
+## Modular Three-Pack Architecture (`+32-118.dsf` & `+33-117.dsf`)
 
-1. **`scenery_pack/SanDiego_VFR_Landmarks/` (Core — Safe for Everyone):**
+1. **`scenery_pack/KRNM_Ramona_Regional/` (AEP-Compatible GA Airport Hero Overlay — place ABOVE `*GLOBAL_AIRPORTS*` & `AEP Overlays`):**
+   - **11 LiDAR-measured KRNM Hero Buildings** (Control Tower, CAL FIRE Air Attack Base Phos-Chek tanks & canopy, Classic Rotors Museum, FBOs, West Hangars) with surgical footprint-only exclusions leaving Gateway runways/taxiways/T-hangars and AEP pavement/taxisigns 100% intact.
+2. **`scenery_pack/SanDiego_VFR_Landmarks/` (Core — Safe for Everyone):**
    - **12 Non-Overlapping Hero San Diego TAC Landmarks** (zero conflict with custom `KSAN` or `KNZY`).
-   - **`VFRForge` 4×4 km LiDAR LoD 2.2 Slice (UTC / La Jolla / UCSD)** — **5,719 reconstructed buildings** (3,827 pitched hipped-roof SoCal homes + 1,892 flat parapet/HVAC commercial towers) driven by 1.0 m USGS 3DEP LiDAR heights, ortho roof-color matching (terracotta Spanish tile, dark shingle, white TPO, gravel, solar), exact Ortho4XP mesh clamping, batched into 16 × 1 km² draw-call chunks.
-2. **`scenery_pack/SanDiego_VFR_BayTour_Optional/` (Optional Bay Tour — For Pilots Without Custom KSAN/KNZY):**
+   - **`VFRForge` 4×4 km LiDAR LoD 2.2 Slice (UTC / La Jolla / UCSD)** — **5,719 reconstructed buildings** clamped to **10 m USGS 3DEP** Ortho4XP terrain, batched into 16 × 1 km² draw-call chunks.
+3. **`scenery_pack/SanDiego_VFR_BayTour_Optional/` (Optional Bay Tour — For Pilots Without Custom KSAN/KNZY):**
    - **USS Midway Museum (CV-41)**, **San Diego–Coronado Bridge**, **Hotel del Coronado**, and **Old Point Loma Lighthouse**.
 
 ---

@@ -48,7 +48,15 @@
 12. **Dialed In AgX Cycles Daylight Exposure:** Fixed initial Nishita sky overexposure (`Strength=0.22`, `exposure=-1.75`, `ozone_density=2.0`) and rendered daytime + nighttime Cycles beauty shots for `README.md` and the forum showcase.
 13. **Open-Sourced Clean-Room Repo on GitHub (`Apache-2.0`):**
     - Generalized the pipeline into **`VFRForge`** with **0 third-party trademark references**.
-    - Authenticated via GitHub's official OAuth Device Flow (`gh auth login`), published **`https://github.com/rpcraighead/VFRForge-SanDiego`**, added discovery topics, wrote `tools/validate_scenery.py` + GitHub Actions CI (`.github/workflows/validate_scenery.yml`), wrote the AI Agent Prompt Playbook (`docs/AI_AGENT_PROMPTS.md`), and drafted the X-Plane.org community launch post (`docs/XPLANE_ORG_FORUM_POST.md`).
+    - Authenticated via GitHub's official OAuth Device Flow (`gh auth login`), published **`https://github.com/rpcraighead/VFRForge-SanDiego`**, added discovery topics, wrote `tools/validate_scenery.py` + `tools/ortho4xp_10m_batch.py`, wrote the AI Agent Prompt Playbook (`docs/AI_AGENT_PROMPTS.md`), and drafted the X-Plane.org community launch post (`docs/XPLANE_ORG_FORUM_POST.md`).
+
+### Act 5: 10 m USGS Terrain Mesh Upgrade, AEP + X-World Pro & KRNM Regional Airport Proof-of-Concept
+14. **Upgraded `+32-118` Terrain Mesh from 90 m SRTM → 10 m USGS 3DEP Bare-Earth DEM:**
+    - Installed `rasterio` + patched Ortho4XP's `O4_DEM_Utils.py` for zero-hassle Windows GeoTIFF DEM support, wired `X-Plane 12 Global Scenery` seasonal/sound rasters, and rebuilt `+32-118` (**3.90M tris**, jumping from **4,523 → 43,184** vertices on KSAN RWY 27 approach and **7,346 → 130,224** vertices in UTC/La Jolla!) and re-clamped all 5,719 `VFRForge` buildings flush to the 10 m mesh.
+    - Queued automated headless 10 m USGS Ortho4XP batch builders across the **LA Basin**, **Imperial County**, **Central Coast (Santa Barbara / SLO / Paso Robles)**, **Central Valley (Bakersfield / Fresno)**, **Monterey / Half Moon Bay / Bay Area**, **Sacramento**, and the full **4-tile Lake Tahoe / Truckee / Reno ZL17 block**.
+15. **Regional GA Airport Enhancement Proof-of-Concept — Ramona Airport (`KRNM`):**
+    - Tested **Prompt 5** live in the **Google Antigravity 2.0 App** using `/browser` on **FAA *"From the Flight Deck"*** + ***"Outside the Cockpit"*** + **3.37M USGS LiDAR points** (`CA_SanDiego_2015_C17_1`).
+    - Produced **11 custom 4K PBR hero buildings** (Control Tower, CAL FIRE Air Attack Base twin signal-red Phos-Chek tanks, vertical bulk silo, forest-green loading canopy, Mix Plant, Ops HQ, Classic Rotors Museum, West Hangars, South FBO) with **surgical 12/292 Gateway exclusions** keeping Gateway runways/taxiways/T-hangars and **AEP Overlays** 100% untouched!
 
 ---
 

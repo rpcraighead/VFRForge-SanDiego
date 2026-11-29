@@ -64,6 +64,13 @@ Everything below is live in our repo right now, built **100% clean-room from pub
 - Downtown & Approach Batch 2 (Petco Park, Balboa Tower, Convention Center, OB Pier, Crystal Pier): `https://raw.githubusercontent.com/rpcraighead/VFRForge-SanDiego/main/docs/images/sd_vfr_batch2_blender.png`
 - Optional Bay Tour Pack (USS Midway, Coronado Bridge, Hotel del Coronado, Old Point Loma Lighthouse): `https://raw.githubusercontent.com/rpcraighead/VFRForge-SanDiego/main/docs/images/sd_vfr_baytour_blender.png`
 
+3. **NEW Proof-of-Concept — Regional GA Airport Enhancement (`KRNM` Ramona Airport, AEP-Compatible!):**
+   - Using **Prompt 5** in the repo (combining **FAA *"From the Flight Deck"*** + ***"Outside the Cockpit"*** visual study + **3.37M USGS 3DEP LiDAR points** + **surgical 12/292 Gateway exclusions**), we enhanced default **KRNM** with **11 custom 4K PBR hero buildings** (Ramona Control Tower, CAL FIRE Air Attack Base twin signal-red Phos-Chek tanks, vertical bulk silo, forest-green loading canopy, Mix Plant, Ops HQ, Classic Rotors Museum, West Hangars, South FBO) while leaving Gateway runways/taxiways/T-hangars and **AEP** pavement grunge & taxisigns 100% untouched!
+   - KRNM Control Tower (Day): `https://raw.githubusercontent.com/rpcraighead/VFRForge-SanDiego/main/docs/images/krnm/01_day_control_tower_closeup.png`
+   - KRNM CAL FIRE Air Attack Base & Classic Rotors (Day): `https://raw.githubusercontent.com/rpcraighead/VFRForge-SanDiego/main/docs/images/krnm/02_day_calfire_air_attack_base.png`
+   - KRNM Control Tower (Night): `https://raw.githubusercontent.com/rpcraighead/VFRForge-SanDiego/main/docs/images/krnm/07_night_control_tower_lit.png`
+   - KRNM CAL FIRE Base & Classic Rotors (Night): `https://raw.githubusercontent.com/rpcraighead/VFRForge-SanDiego/main/docs/images/krnm/08_night_calfire_and_museum_lit.png`
+
 ---
 
 ### Call to Action: Model YOUR Local Area (Focus on FAA VFR Sectionals & TACs!)
