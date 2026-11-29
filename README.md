@@ -77,19 +77,24 @@ SCENERY_PACK Custom Scenery/zOrtho4XP_+32-118/
 
 ## Crowdsource Your Local Area with `VFRForge` + AI Coding Agents
 
-Want to build your own local airport's FAA TAC landmarks and LiDAR buildings? See **[docs/AI_AGENT_PROMPTS.md](docs/AI_AGENT_PROMPTS.md)** for copy-paste prompts for **Google Antigravity**, **Claude Code**, and **OpenAI Codex**, or run the CLI directly:
+**All it costs is a $20 AI coding subscription and drive space** — every tool and data source in the stack is 100% free and open (**USGS 3DEP 10 m bare-earth DEM + 1 m LiDAR**, **OpenStreetMap**, **Ortho4XP 1.40**, **Blender 4.2 LTS**, and **Apache-2.0 Python scripts**).
+
+See **[docs/AI_AGENT_PROMPTS.md](docs/AI_AGENT_PROMPTS.md)** for copy-paste prompts for **Google Antigravity**, **Claude Code**, and **OpenAI Codex**, or run the portable CLI tools directly:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install "laspy[lazrs]" numpy scipy shapely pyproj pillow requests
 
-# Fetch 1m USGS 3DEP LiDAR + OSM building footprints for any 4x4 km bbox
+# 1. (Optional) Batch-build 10m USGS bare-earth Ortho4XP 1.40 tiles (mixed ZL17 hubs + ZL16 connectors!)
+python tools/ortho4xp_10m_batch.py --ortho-dir "E:\Ortho4XP" --xp12-dir "C:\X-Plane 12" --tiles "+33-119:17,+34-119:17,+35-120:16" --patch-rasterio --skip-existing
+
+# 2. Fetch 1m USGS 3DEP LiDAR + OSM building footprints for ANY US city bbox
 .\.venv\Scripts\python.exe tools/vfrforge_fetch.py --bbox 32.8484,-117.2500,32.8844,-117.2072 --ept-dataset CA_SanDiegoQL2_2014
 
-# Build regional PBR atlas, batched LoD 2.2 XP12 OBJ8 chunks, and compiled DSF
-.\.venv\Scripts\python.exe tools/vfrforge_build.py
+# 3. Build regional PBR atlas, batched LoD 2.2 XP12 OBJ8 chunks, and compiled DSF (add --no-sd-heroes for other cities!)
+.\.venv\Scripts\python.exe tools/vfrforge_build.py --bbox 32.8484,-117.2500,32.8844,-117.2072 --out-pack scenery_pack/MyCity_VFR_Landmarks --no-sd-heroes
 
-# Validate 0 missing textures, OBJ8 headers, and clean-room rules before opening a PR
+# 4. Validate 0 missing textures, OBJ8 headers, and clean-room rules before opening a PR
 .\.venv\Scripts\python.exe tools/validate_scenery.py
 ```
 

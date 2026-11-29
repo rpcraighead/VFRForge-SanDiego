@@ -22,7 +22,9 @@ Nothing beats **X-Plane 12** for flight dynamics, weather, lighting, and real-wo
 - Demolished landmarks still standing (like San Diego's old Qualcomm Stadium instead of **Snapdragon Stadium**).
 - Missing iconic **FAA VFR Sectional & Terminal Area Chart (TAC)** visual reporting points — the exact stadiums, piers, hilltop crosses, churches, towers, and bridges student pilots and SAR crews actually use to orient themselves out the windscreen.
 
-I realized something while building this for my home airspace: **with public-domain 1-meter USGS LiDAR, OpenStreetMap, Blender, and modern AI coding agents (Google Antigravity, Claude Code, OpenAI Codex), the X-Plane community can crowdsource our own open-source, clean-room equivalent of the MSFS terrain/building & VFR landmark layer — city by city, airport by airport — and own it forever under Apache-2.0.**
+I realized something while building this for my home airspace: **with public-domain 10-meter USGS bare-earth terrain DEMs, 1-meter USGS LiDAR, OpenStreetMap, Ortho4XP 1.40, Blender, and modern AI coding agents (Google Antigravity, Claude Code, OpenAI Codex), the X-Plane community can crowdsource our own open-source, clean-room equivalent of the MSFS terrain/building & VFR landmark layer — city by city, airport by airport — and own it forever under Apache-2.0. Literally the only thing it costs anyone to build their own home region is a ~$20 AI coding subscription and hard-drive space!**
+
+Everything you need to generate your own region is already in the repo's `tools/` folder — including our portable **10 m USGS Ortho4XP 1.40 batch tile builder** (`tools/ortho4xp_10m_batch.py`, with built-in `rasterio` GeoTIFF DEM support, XP12 Global Scenery rasters, and automatic missing-DDS self-healing) and our portable **`VFRForge` LiDAR building generator** (`tools/vfrforge_fetch.py` + `tools/vfrforge_build.py --bbox ... --no-sd-heroes`).
 
 ---
 

@@ -25,6 +25,20 @@ STRICT LEGAL / CLEAN-ROOM RULE: Only install official open-source packages and p
 
 ---
 
+## Prompt 1B — Batch-Build 10 m USGS Bare-Earth Ortho4XP 1.40 Tiles for Your Region
+
+Skip blurry 90 m SRTM ridges and build crisp **10 m USGS 3DEP bare-earth** ZL17/ZL16 tiles (with native XP12 water, Global Scenery seasonal/sound rasters, and automatic missing-DDS self-healing) in one unattended run:
+
+```text
+Install rasterio into my Ortho4XP 1.40 virtual environment so Ortho4XP can read 10 m USGS 3DEP GeoTIFF DEMs natively without needing Windows GDAL binaries.
+
+Then use tools/ortho4xp_10m_batch.py with --patch-rasterio and --skip-existing to build ZL17 tiles around my home airports (<LIST YOUR AIRPORTS>) and ZL16 tiles for the transit corridors in between, automatically linking them into X-Plane 12/Custom Scenery and registering them in scenery_packs.ini.
+
+STRICT COPYRIGHT & CLEAN-ROOM RULE: Use ONLY public-domain USGS 3DEP 1/3" bare-earth DEMs, OpenStreetMap coastlines/roads, and standard Ortho4XP 1.40 providers for personal non-redistributed tiles. Never redistribute imagery tiles on GitHub — only commit open-source Apache-2.0 scripts, clean-room landmarks, and VFRForge LiDAR building packs.
+```
+
+---
+
 ## Prompt 2 — Generate a `VFRForge` LiDAR LoD 2.2 City Slice Around Your Home Airport
 
 Replace the airport name, bounding box (`south,west,north,east`), and nearest public AWS USGS 3DEP EPT dataset (ask your agent to look it up on `https://s3-us-west-2.amazonaws.com/usgs-lidar-public/`!):

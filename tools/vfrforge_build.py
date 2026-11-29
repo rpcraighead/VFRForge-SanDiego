@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 VFRForge 4x4 km LiDAR LoD 2.2 + Ortho Roof-Color + SoCal PBR Building Pre-Processor for X-Plane 12.
 
@@ -15,9 +15,11 @@ Outputs:
   - scenery_pack/SanDiego_VFR_Landmarks/objects/VFRForge_4x4_r{r}_c{c}.obj (16 batched 1x1 km XP12 OBJ8 chunks)
   - scenery_pack/SanDiego_VFR_Landmarks/Earth nav data/+30-120/+32-118.dsf (compiled via DSFTool)
 """
+import argparse
 import json
 import math
 import os
+import shutil
 import subprocess
 import numpy as np
 from PIL import Image, ImageDraw
@@ -25,25 +27,20 @@ from pyproj import Transformer
 from scipy.interpolate import LinearNDInterpolator
 from shapely.geometry import Polygon, MultiPolygon
 
-ROOT = r"C:\Users\rpcra\SanDiego_VFR_Landmarks"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SLICE_DIR = os.path.join(ROOT, "data", "slice_4x4")
 SCENERY_DIR = os.path.join(ROOT, "scenery_pack", "SanDiego_VFR_Landmarks")
 OBJ_DIR = os.path.join(SCENERY_DIR, "objects")
 TEX_DIR = os.path.join(SCENERY_DIR, "textures")
 DSF_DIR = os.path.join(SCENERY_DIR, "Earth nav data", "+30-120")
-PREVIEW_DIR = r"C:\Users\rpcra\.gemini\antigravity-cli\brain\daa4a84c-625b-495a-852d-5ba0d4316570\scratch\VFRForge_preview"
+PREVIEW_DIR = os.path.join(ROOT, "data", "preview")
 
-ORTHO_JPG_DIR = r"E:\Ortho4XP\Orthophotos\+30-120\+32-118\BI_17"
-ORTHO_MESH_PATH = r"E:\Ortho4XP\Tiles\zOrtho4XP_+32-118\Data+32-118.mesh"
-DSFTOOL = r"E:\Ortho4XP\Utils\win\DSFTool.exe"
-NVCOMPRESS = r"E:\Ortho4XP\Utils\win\nvcompress\nvcompress.exe"
+ORTHO_JPG_DIR = os.environ.get("VFRFORGE_ORTHO_JPG_DIR", r"E:\Ortho4XP\Orthophotos\+30-120\+32-118\BI_17")
+ORTHO_MESH_PATH = os.environ.get("VFRFORGE_ORTHO_MESH", r"E:\Ortho4XP\Tiles\zOrtho4XP_+32-118\Data+32-118.mesh")
+DSFTOOL = os.environ.get("VFRFORGE_DSFTOOL", shutil.which("DSFTool") or r"E:\Ortho4XP\Utils\win\DSFTool.exe")
+NVCOMPRESS = os.environ.get("VFRFORGE_NVCOMPRESS", shutil.which("nvcompress") or r"E:\Ortho4XP\Utils\win\nvcompress\nvcompress.exe")
 
-os.makedirs(OBJ_DIR, exist_ok=True)
-os.makedirs(TEX_DIR, exist_ok=True)
-os.makedirs(DSF_DIR, exist_ok=True)
-os.makedirs(PREVIEW_DIR, exist_ok=True)
-
-# 4x4 km box centered on San Diego California Temple
+# Default 4x4 km box centered on San Diego California Temple (overridable via --bbox)
 S, W, N, E = 32.8484, -117.2500, 32.8844, -117.2072
 TEMPLE_LAT = 32.8663894
 TEMPLE_LON = -117.2286936
@@ -608,11 +605,44 @@ class ChunkMesh:
 
 
 def main():
+    global SLICE_DIR, SCENERY_DIR, OBJ_DIR, TEX_DIR, DSF_DIR, PREVIEW_DIR
+    global ORTHO_JPG_DIR, ORTHO_MESH_PATH, DSFTOOL, NVCOMPRESS, S, W, N, E
+
+    parser = argparse.ArgumentParser(description="VFRForge LiDAR LoD 2.2 Building Generator for X-Plane 12 (Apache-2.0)")
+    parser.add_argument("--bbox", default=f"{S},{W},{N},{E}", help="Bounding box south,west,north,east in WGS84")
+    parser.add_argument("--slice-dir", default=SLICE_DIR, help="Directory containing lidar_1m_4x4.npz and osm_buildings_4x4.json")
+    parser.add_argument("--out-pack", default=SCENERY_DIR, help="Output XP12 Custom Scenery pack root directory")
+    parser.add_argument("--mesh", default=ORTHO_MESH_PATH, help="Optional Ortho4XP Data+LL-NNN.mesh for exact ground clamping")
+    parser.add_argument("--ortho-dir", default=ORTHO_JPG_DIR, help="Optional Ortho4XP JPG folder for roof-color sampling")
+    parser.add_argument("--dsftool", default=DSFTOOL, help="Path to X-Plane DSFTool executable")
+    parser.add_argument("--nvcompress", default=NVCOMPRESS, help="Path to nvcompress executable for DDS compression")
+    parser.add_argument("--grid", type=int, default=4, help="Chunk grid size NxN (default: 4 -> 16 chunks)")
+    parser.add_argument("--no-sd-heroes", action="store_true", help="Omit San Diego hero landmarks (use for other cities!)")
+    args = parser.parse_args()
+
+    S, W, N, E = [float(x.strip()) for x in args.bbox.split(",")]
+    SLICE_DIR = args.slice_dir
+    SCENERY_DIR = args.out_pack
+    OBJ_DIR = os.path.join(SCENERY_DIR, "objects")
+    TEX_DIR = os.path.join(SCENERY_DIR, "textures")
+    tile_lat, tile_lon = math.floor(0.5 * (S + N)), math.floor(0.5 * (W + E))
+    grp_lat, grp_lon = int(math.floor(tile_lat / 10.0) * 10), int(math.floor(tile_lon / 10.0) * 10)
+    tile_tag = f"{tile_lat:+03d}{tile_lon:+04d}"
+    DSF_DIR = os.path.join(SCENERY_DIR, "Earth nav data", f"{grp_lat:+03d}{grp_lon:+04d}")
+    ORTHO_MESH_PATH = args.mesh
+    ORTHO_JPG_DIR = args.ortho_dir
+    DSFTOOL = args.dsftool
+    NVCOMPRESS = args.nvcompress
+
+    for d in (OBJ_DIR, TEX_DIR, DSF_DIR, PREVIEW_DIR):
+        os.makedirs(d, exist_ok=True)
+
     generate_socal_atlas()
 
     # Load 1m LiDAR rasters
     lid = np.load(os.path.join(SLICE_DIR, "lidar_1m_4x4.npz"))
     ndsm = lid["ndsm"]
+    dtm = lid["dtm"] if "dtm" in lid else None
     ux_min = float(lid["ux_min"])
     uy_min = float(lid["uy_min"])
     res = float(lid["res"])
@@ -624,19 +654,35 @@ def main():
         osm = json.load(f)
     nodes = {el["id"]: (el["lat"], el["lon"]) for el in osm["elements"] if el["type"] == "node"}
     ways = [el for el in osm["elements"] if el["type"] == "way" and el.get("tags", {}).get("building")]
-    print(f"Loaded {len(ways):,} OSM building footprints in 4x4 km slice.")
+    print(f"Loaded {len(ways):,} OSM building footprints in slice.")
 
-    # Load Ortho4XP mesh interpolator & ZL17 roof color sampler
-    elev_interp = build_ortho_mesh_interpolator(ORTHO_MESH_PATH, W, S, E, N)
-    color_sampler = OrthoColorSampler(ORTHO_JPG_DIR)
+    # Auto-detect UTM zone from slice midpoint
+    mid_lat, mid_lon = 0.5 * (S + N), 0.5 * (W + E)
+    utm_zone = int((mid_lon + 180.0) // 6.0) + 1
+    utm_epsg = f"EPSG:{(32600 if mid_lat >= 0 else 32700) + utm_zone}"
+    wgs_to_utm = Transformer.from_crs("EPSG:4326", utm_epsg, always_xy=True)
+    utm_to_wgs = Transformer.from_crs(utm_epsg, "EPSG:4326", always_xy=True)
 
-    wgs_to_utm = Transformer.from_crs("EPSG:4326", "EPSG:32611", always_xy=True)
-    utm_to_wgs = Transformer.from_crs("EPSG:32611", "EPSG:4326", always_xy=True)
+    # Load Ortho4XP mesh interpolator (or gracefully fall back to LiDAR bare-earth DTM!)
+    if ORTHO_MESH_PATH and os.path.isfile(ORTHO_MESH_PATH):
+        elev_interp = build_ortho_mesh_interpolator(ORTHO_MESH_PATH, W, S, E, N)
+    elif dtm is not None:
+        print("  Ortho4XP .mesh not provided/found — falling back to LiDAR bare-earth DTM for clamping.")
+        def elev_interp(pts_ll):
+            pts_ll = np.atleast_2d(pts_ll)
+            uxs_q, uys_q = wgs_to_utm.transform(pts_ll[:, 0], pts_ll[:, 1])
+            ixs = np.clip(((np.asarray(uxs_q) - ux_min) / res).astype(int), 0, GW - 1)
+            iys = np.clip(((np.asarray(uys_q) - uy_min) / res).astype(int), 0, GH - 1)
+            return dtm[iys, ixs]
+    else:
+        elev_interp = lambda pts_ll: np.zeros(len(np.atleast_2d(pts_ll)), dtype=np.float64)
+
+    color_sampler = OrthoColorSampler(ORTHO_JPG_DIR) if (ORTHO_JPG_DIR and os.path.isdir(ORTHO_JPG_DIR)) else None
     temple_ux, temple_uy = wgs_to_utm.transform(TEMPLE_LON, TEMPLE_LAT)
     geisel_ux, geisel_uy = wgs_to_utm.transform(-117.237586, 32.881116)
 
-    # 4x4 grid of 1x1 km chunks
-    NGRID = 4
+    # NxN grid of 1x1 km chunks
+    NGRID = args.grid
     lat_edges = np.linspace(S, N, NGRID + 1)
     lon_edges = np.linspace(W, E, NGRID + 1)
     chunks = {}
@@ -771,7 +817,7 @@ def main():
             or (btag == "yes" and area < 520.0 and h_peak < 11.5)
         )
 
-        rgb = color_sampler.sample_rgb(blat, blon)
+        rgb = color_sampler.sample_rgb(blat, blon) if color_sampler is not None else None
         roof_mat = classify_roof_from_rgb(rgb, is_res, h_med, area)
         stats["roofs"][roof_mat] = stats["roofs"].get(roof_mat, 0) + 1
 
@@ -845,38 +891,42 @@ def main():
     print(f"  Skipped (Temple parcel={stats['skipped_temple']}, tiny<24m2={stats['skipped_tiny']})")
     print(f"  Ortho-sampled roof breakdown: {stats['roofs']}")
 
-    # Export 16 batched 1x1 km XP12 OBJ8 chunks & assemble DSF!
-    dsf_txt_path = os.path.join(PREVIEW_DIR, "+32-118.txt")
-    dsf_out_path = os.path.join(DSF_DIR, "+32-118.dsf")
+    # Export batched 1x1 km XP12 OBJ8 chunks & assemble DSF!
+    dsf_txt_path = os.path.join(PREVIEW_DIR, f"{tile_tag}.txt")
+    dsf_out_path = os.path.join(DSF_DIR, f"{tile_tag}.dsf")
 
-    obj_defs = [
-        "objects/SD_California_Temple.obj",
-        "objects/SD_Snapdragon_Stadium.obj",
-        "objects/SD_Geisel_Library.obj",
-        "objects/SD_MtSoledad_Cross.obj",
-        "objects/SD_Scripps_Pier.obj",
-        "objects/SD_SeaWorld_Skytower.obj",
-        "objects/SD_Del_Mar_Racetrack.obj",
-        "objects/SD_Balboa_California_Tower.obj",
-        "objects/SD_Petco_Park.obj",
-        "objects/SD_Convention_Center.obj",
-        "objects/SD_Ocean_Beach_Pier.obj",
-        "objects/SD_Crystal_Pier.obj",
-    ]
-    obj_placements = [
-        (TEMPLE_LON, TEMPLE_LAT, TEMPLE_HDG, 0),          # San Diego California Temple (I-5 / UTC)
-        (-117.122850, 32.784450, 0.0, 1),                 # Snapdragon Stadium (Mission Valley)
-        (-117.237586, 32.881116, 0.0, 2),                 # UCSD Geisel Library (La Jolla)
-        (-117.244694, 32.839833, 0.0, 3),                 # Mt. Soledad Veterans Memorial Cross
-        (-117.254000, 32.866940, 15.0, 4),                # Scripps Pier (285 deg WNW into Pacific)
-        (-117.229170, 32.765560, 0.0, 5),                 # SeaWorld Skytower (Mission Bay)
-        (-117.262300, 32.976500, 22.0, 6),                # Del Mar Racetrack Grandstand (North County Coast)
-        (-117.152300, 32.731530, 0.0, 7),                 # Balboa Park California Tower & Dome (KSAN RWY 27 final)
-        (-117.156600, 32.707300, 18.0, 8),                # Petco Park & Western Metal Supply Co. (East Village)
-        (-117.163100, 32.706800, 130.0, 9),               # San Diego Convention Center Sails Pavilion (Bayfront)
-        (-117.254600, 32.749500, 170.0, 10),              # Ocean Beach Pier (600 m T-pier, KSAN RWY 27 dep)
-        (-117.256400, 32.796300, 175.0, 11),              # Crystal Pier & Cape Cod Cottages (Pacific Beach)
-    ]
+    if args.no_sd_heroes:
+        obj_defs = []
+        obj_placements = []
+    else:
+        obj_defs = [
+            "objects/SD_California_Temple.obj",
+            "objects/SD_Snapdragon_Stadium.obj",
+            "objects/SD_Geisel_Library.obj",
+            "objects/SD_MtSoledad_Cross.obj",
+            "objects/SD_Scripps_Pier.obj",
+            "objects/SD_SeaWorld_Skytower.obj",
+            "objects/SD_Del_Mar_Racetrack.obj",
+            "objects/SD_Balboa_California_Tower.obj",
+            "objects/SD_Petco_Park.obj",
+            "objects/SD_Convention_Center.obj",
+            "objects/SD_Ocean_Beach_Pier.obj",
+            "objects/SD_Crystal_Pier.obj",
+        ]
+        obj_placements = [
+            (TEMPLE_LON, TEMPLE_LAT, TEMPLE_HDG, 0),          # San Diego California Temple (I-5 / UTC)
+            (-117.122850, 32.784450, 0.0, 1),                 # Snapdragon Stadium (Mission Valley)
+            (-117.237586, 32.881116, 0.0, 2),                 # UCSD Geisel Library (La Jolla)
+            (-117.244694, 32.839833, 0.0, 3),                 # Mt. Soledad Veterans Memorial Cross
+            (-117.254000, 32.866940, 15.0, 4),                # Scripps Pier (285 deg WNW into Pacific)
+            (-117.229170, 32.765560, 0.0, 5),                 # SeaWorld Skytower (Mission Bay)
+            (-117.262300, 32.976500, 22.0, 6),                # Del Mar Racetrack Grandstand (North County Coast)
+            (-117.152300, 32.731530, 0.0, 7),                 # Balboa Park California Tower & Dome (KSAN RWY 27 final)
+            (-117.156600, 32.707300, 18.0, 8),                # Petco Park & Western Metal Supply Co. (East Village)
+            (-117.163100, 32.706800, 130.0, 9),               # San Diego Convention Center Sails Pavilion (Bayfront)
+            (-117.254600, 32.749500, 170.0, 10),              # Ocean Beach Pier (600 m T-pier, KSAN RWY 27 dep)
+            (-117.256400, 32.796300, 175.0, 11),              # Crystal Pier & Cape Cod Cottages (Pacific Beach)
+        ]
 
     total_tris = 0
     for r in range(NGRID):
@@ -894,39 +944,41 @@ def main():
             obj_placements.append((clon, clat, 0.0, idx))
             print(f"  Chunk r{r}_c{c}: {ntris:,} tris at ({clat:.5f}, {clon:.5f})")
 
-    print(f"Total batched triangles across 4x4 km: {total_tris:,} ({len(obj_defs)-1} draw-call chunks + 1 Hero Temple)")
+    print(f"Total batched triangles: {total_tris:,} ({len(obj_defs)} OBJ8 definitions)")
 
-    # Write DSF text (pure overlay + tight exclusion zones for X-World Lego buildings inside 4x4 km box!)
+    # Write DSF text (pure overlay + tight exclusion zones for Lego buildings inside slice box!)
     # Note: We exclude ONLY objects & facades (NOT forests, NOT networks!) so X-World XP12 3D trees & roads stay intact!
     with open(dsf_txt_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("I\n800\nDSF2TEXT\n\n")
         f.write("PROPERTY sim/planet earth\n")
         f.write("PROPERTY sim/overlay 1\n")
-        f.write("PROPERTY sim/west -118\n")
-        f.write("PROPERTY sim/east -117\n")
-        f.write("PROPERTY sim/north 33\n")
-        f.write("PROPERTY sim/south 32\n")
+        f.write(f"PROPERTY sim/west {tile_lon}\n")
+        f.write(f"PROPERTY sim/east {tile_lon + 1}\n")
+        f.write(f"PROPERTY sim/north {tile_lat + 1}\n")
+        f.write(f"PROPERTY sim/south {tile_lat}\n")
         f.write(f"PROPERTY sim/exclude_obj {W:.6f}/{S:.6f}/{E:.6f}/{N:.6f}\n")
         f.write(f"PROPERTY sim/exclude_fac {W:.6f}/{S:.6f}/{E:.6f}/{N:.6f}\n")
-        # Exclude forest strictly on the Temple's 70m plaza so no stray tree pokes through the Temple!
-        f.write(f"PROPERTY sim/exclude_for {TEMPLE_LON-0.0007:.6f}/{TEMPLE_LAT-0.0005:.6f}/{TEMPLE_LON+0.0007:.6f}/{TEMPLE_LAT+0.0005:.6f}\n")
-        # Exclude legacy demolished Qualcomm Stadium & trees on Snapdragon Stadium footprint (Mission Valley)
-        f.write("PROPERTY sim/exclude_obj -117.125200/32.782400/-117.118000/32.786600\n")
-        f.write("PROPERTY sim/exclude_fac -117.125200/32.782400/-117.118000/32.786600\n")
-        f.write("PROPERTY sim/exclude_for -117.124200/32.783200/-117.121400/32.785700\n")
-        # Tight exclusions for Mt. Soledad Cross, SeaWorld Skytower & Del Mar Racetrack (Hotel Del & Point Loma untouched for KSAN!)
-        f.write("PROPERTY sim/exclude_obj -117.245200/32.839400/-117.244200/32.840300\n")
-        f.write("PROPERTY sim/exclude_for -117.245100/32.839500/-117.244300/32.840200\n")
-        f.write("PROPERTY sim/exclude_obj -117.229700/32.765100/-117.228600/32.766000\n")
-        f.write("PROPERTY sim/exclude_obj -117.263600/32.975600/-117.261000/32.977300\n")
-        f.write("PROPERTY sim/exclude_fac -117.263600/32.975600/-117.261000/32.977300\n")
-        # Tight exclusions for Batch 2 TAC landmarks (Balboa Tower, Petco Park, Convention Center)
-        f.write("PROPERTY sim/exclude_obj -117.152800/32.731100/-117.151800/32.731900\n")
-        f.write("PROPERTY sim/exclude_fac -117.152800/32.731100/-117.151800/32.731900\n")
-        f.write("PROPERTY sim/exclude_obj -117.158000/32.706100/-117.155200/32.708500\n")
-        f.write("PROPERTY sim/exclude_fac -117.158000/32.706100/-117.155200/32.708500\n")
-        f.write("PROPERTY sim/exclude_obj -117.165600/32.705200/-117.160600/32.708400\n")
-        f.write("PROPERTY sim/exclude_fac -117.165600/32.705200/-117.160600/32.708400\n\n")
+        if not args.no_sd_heroes:
+            # Exclude forest strictly on the Temple's 70m plaza so no stray tree pokes through the Temple!
+            f.write(f"PROPERTY sim/exclude_for {TEMPLE_LON-0.0007:.6f}/{TEMPLE_LAT-0.0005:.6f}/{TEMPLE_LON+0.0007:.6f}/{TEMPLE_LAT+0.0005:.6f}\n")
+            # Exclude legacy demolished Qualcomm Stadium & trees on Snapdragon Stadium footprint (Mission Valley)
+            f.write("PROPERTY sim/exclude_obj -117.125200/32.782400/-117.118000/32.786600\n")
+            f.write("PROPERTY sim/exclude_fac -117.125200/32.782400/-117.118000/32.786600\n")
+            f.write("PROPERTY sim/exclude_for -117.124200/32.783200/-117.121400/32.785700\n")
+            # Tight exclusions for Mt. Soledad Cross, SeaWorld Skytower & Del Mar Racetrack
+            f.write("PROPERTY sim/exclude_obj -117.245200/32.839400/-117.244200/32.840300\n")
+            f.write("PROPERTY sim/exclude_for -117.245100/32.839500/-117.244300/32.840200\n")
+            f.write("PROPERTY sim/exclude_obj -117.229700/32.765100/-117.228600/32.766000\n")
+            f.write("PROPERTY sim/exclude_obj -117.263600/32.975600/-117.261000/32.977300\n")
+            f.write("PROPERTY sim/exclude_fac -117.263600/32.975600/-117.261000/32.977300\n")
+            # Tight exclusions for Batch 2 TAC landmarks (Balboa Tower, Petco Park, Convention Center)
+            f.write("PROPERTY sim/exclude_obj -117.152800/32.731100/-117.151800/32.731900\n")
+            f.write("PROPERTY sim/exclude_fac -117.152800/32.731100/-117.151800/32.731900\n")
+            f.write("PROPERTY sim/exclude_obj -117.158000/32.706100/-117.155200/32.708500\n")
+            f.write("PROPERTY sim/exclude_fac -117.158000/32.706100/-117.155200/32.708500\n")
+            f.write("PROPERTY sim/exclude_obj -117.165600/32.705200/-117.160600/32.708400\n")
+            f.write("PROPERTY sim/exclude_fac -117.165600/32.705200/-117.160600/32.708400\n")
+        f.write("\n")
         for od in obj_defs:
             f.write(f"OBJECT_DEF {od}\n")
         f.write("\n")
