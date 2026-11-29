@@ -1,0 +1,21 @@
+# Python virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded public LiDAR & OSM raw caches (regenerate anytime via tools/vfrforge_fetch.py)
+data/
+
+# Blender backup & temp files
+*.blend1
+*.blend2
+*.blend@
+
+# Working caches & OS junk
+artcraft_src/cache/
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
