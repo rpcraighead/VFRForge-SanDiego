@@ -98,6 +98,42 @@ Create a clean feature branch (e.g., feat/<city>-tac-landmarks), commit my Apach
 
 ---
 
+## Prompt 5 — Enhance Any Regional GA Airport (FAA *"From the Flight Deck"* + *Outside the Cockpit* + 1 m LiDAR + ZL18 + AEP)
+
+Pair X-Plane 12's Gateway layout + **Airport Enhancement Package (AEP)** (which already handles runways, taxiways, FAA taxisigns, and pavement grunge) with `VFRForge` **1 m USGS LiDAR**, **ZL18 Ortho4XP**, and **custom Blender 4.2 PBR hero buildings** for the signature 20% that gives your home airport its unmistakable real-world soul!
+
+Paste this directly into the **Google Antigravity App** (with `/browser` enabled) — example pre-filled for **Ramona Airport (`KRNM`)**:
+
+```text
+/browser Let's build a clean-room Apache-2.0 X-Plane 12 Regional Airport Enhancement overlay for Ramona Airport (KRNM, 33.0392, -116.9153) — designed to sit cleanly ABOVE *GLOBAL_AIRPORTS* and AEP Overlays without breaking Gateway runways, taxiways, ATC routes, or AEP taxisigns.
+
+1. VISUAL & AVIATION RESEARCH (Local Study Only):
+   - Use the browser to find and inspect:
+     a) The official FAA "From the Flight Deck" video for Ramona Airport (KRNM) on YouTube.
+     b) The "Outside the Cockpit" YouTube spotlight ("The SECRET Inside Ramona Airport").
+     c) Public Wikimedia Commons photos (e.g., CAL FIRE / USFS Ramona Air Attack Base Phos-Chek retardant tanks, Control Tower, Classic Rotors Museum) and the FAA Airport Diagram / Chart Supplement.
+   - Scrub to key timestamps (Runway 9/27 approaches, Taxiway Alpha, Control Tower, CAL FIRE Air Attack Base retardant tanks & loading pits, Classic Rotors Museum, transient ramp & FBO/café) and save visual study screenshots strictly into the gitignored local folder data/ref/KRNM/.
+   - Summarize the exact real-world architectural features, roof colors, tower geometry, retardant tank layout, and visual cues pilots actually see on downwind/base/final.
+
+2. 1-METER USGS 3DEP LiDAR MEASUREMENT:
+   - Stream public-domain USGS 3DEP 1 m LiDAR and OSM footprints over a 3x3 km box centered on KRNM (33.0392, -116.9153) to measure exact heights, footprints, and true azimuths of the Control Tower, CAL FIRE Air Attack Base hangars & Phos-Chek tanks, Classic Rotors Museum, main FBO/café, and surrounding valley obstacles.
+
+3. BLENDER 4.2 + PROCEDURAL 4K PBR HERO BUILD (AEP-Compatible):
+   - Build clean-room XP12 OBJ8 + Blender 4.2 .blend hero models for KRNM's signature structures (Control Tower, CAL FIRE Air Attack Base & retardant tanks/canopies, Classic Rotors Museum, main FBO/café, distinctive hangars) on a shared 4K procedural PBR/NML/LIT atlas (CW winding in XP12 OBJ8, CCW in Blender, aviation obstruction lights & ramp floodlights).
+   - Compile an overlay DSF with SURGICAL footprint-only object/facade exclusions around ONLY our custom hero buildings — leaving Gateway runways/taxiways/lights and AEP pavement/grunge/taxisigns 100% untouched!
+   - Render daytime and nighttime Blender 4.2 Cycles previews (AgX, Nishita sky Strength=0.22, exposure=-1.75) so I can review every silhouette against the real Ramona Airport before finalizing.
+
+4. OPTIONAL ZL18 AIRPORT ORTHO PATCH:
+   - Configure a ZL18 high-res zone (1.5-2 km radius around KRNM) on our 10 m USGS bare-earth Ortho4XP +33-117 tile so aprons, retardant loading pits, and runway edges are razor-sharp.
+
+STRICT COPYRIGHT & CLEAN-ROOM RULES (NON-NEGOTIABLE):
+- Reference screenshots saved in data/ref/KRNM/ are for visual architectural study ONLY — NEVER commit them to Git and NEVER crop, paste, or trace copyrighted video frames or photos into scenery textures.
+- NEVER extract, convert, or copy 3D models or textures from MSFS, Orbx, Google Earth 3D photogrammetry, or any payware airport.
+- All final scripts, meshes, and procedural/Blender PBR textures MUST be 100% original Apache-2.0 works verified by tools/validate_scenery.py.
+```
+
+---
+
 ## Pro Tips for Pilots Using AI Agents
 
 - **Fly your own landmarks in the sim right after building:** Nothing beats hopping in a Cessna 172 at 1,500 ft AGL on your real-world TAC route and critiquing the silhouette like a CFI ("the west facade is windowless precast concrete, not glass" or "the stadium is open-air with 6 angled light masts, not a closed canopy"). Your local eyes + an AI agent's rapid rebuild loop is the superpower!
