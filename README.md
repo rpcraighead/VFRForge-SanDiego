@@ -44,7 +44,7 @@ For pilots **without** custom `KSAN` / `KNZY` airport sceneries: **USS Midway Mu
 ![San Diego Bay Tour Optional Heroes](docs/images/sd_vfr_baytour_blender.png)
 
 ### 6. Regional GA Airport Enhancement Proof-of-Concept: Ramona Airport (`KRNM`)
-Built in a single AI-assisted session using **Prompt 5** ([docs/AI_AGENT_PROMPTS.md](docs/AI_AGENT_PROMPTS.md)), **3.37M USGS 3DEP LiDAR points**, FAA *"From the Flight Deck"* + *"Outside the Cockpit"* visual study, and **surgical 12/292 Gateway exclusions** (preserving 280/292 Gateway objects + all runways/taxiways + **AEP Overlays** intact!). Includes **11 custom hero buildings** on a shared 4K procedural PBR/NML/LIT atlas: Control Tower, CAL FIRE Air Attack Base (twin signal-red Phos-Chek tanks, vertical bulk silo, forest-green loading canopy, Mix Plant, Ops HQ, Apparatus Hangar), Classic Rotors Museum, West Hangars, and South FBO (Pacific Executive Aviation).
+Built in a single AI-assisted session using **Prompt 5** ([docs/AI_AGENT_PROMPTS.md](docs/AI_AGENT_PROMPTS.md)), **3.37M USGS 3DEP LiDAR points**, FAA *"From the Flight Deck"* + *"Outside the Cockpit"* visual study, and **surgical 12/292 Gateway exclusions** (preserving 280/292 Gateway objects + all runways/taxiways + **AEP Overlays** intact!). Includes **11 custom hero buildings** on a shared 4K procedural PBR/NML/LIT atlas (Control Tower, CAL FIRE Air Attack Base twin signal-red Phos-Chek tanks, vertical bulk silo, forest-green loading canopy, Mix Plant, Ops HQ, Apparatus Hangar, Classic Rotors Museum, West Hangars, and South FBO) **plus a clean-room procedural static CAL FIRE OV-10A Bronco (Air Attack 330, `N409DF`)** (`21,424` tris, 2K PBR albedo + normal/metalness/glossiness, transparent bulged greenhouse canopy with tandem cockpit interior, NACA 64A315 wing, Garrett T76 brow intakes, and trailing-arm landing gear) parked on its exact USGS NAIP ramp pad at KRNM (`33.040018, -116.911904`, `228°` True).
 
 | Ramona Control Tower (Day 4K PBR) | CAL FIRE Air Attack Base & Classic Rotors (Day 4K PBR) |
 | :---: | :---: |
@@ -54,12 +54,16 @@ Built in a single AI-assisted session using **Prompt 5** ([docs/AI_AGENT_PROMPTS
 | :---: | :---: |
 | ![KRNM Control Tower Night](docs/images/krnm/07_night_control_tower_lit.png) | ![KRNM CAL FIRE Base Night](docs/images/krnm/08_night_calfire_and_museum_lit.png) |
 
+| Static CAL FIRE OV-10A Bronco (Air Attack 330 / `N409DF`, 2K PBR) |
+| :---: |
+| ![CAL FIRE OV-10A Bronco Air Attack 330](docs/images/krnm/09_calfire_ov10a_330_bronco.png) |
+
 ---
 
 ## Modular Three-Pack Architecture (`+32-118.dsf` & `+33-117.dsf`)
 
 1. **`scenery_pack/KRNM_Ramona_Regional/` (AEP-Compatible GA Airport Hero Overlay — place ABOVE `*GLOBAL_AIRPORTS*` & `AEP Overlays`):**
-   - **11 LiDAR-measured KRNM Hero Buildings** (Control Tower, CAL FIRE Air Attack Base Phos-Chek tanks & canopy, Classic Rotors Museum, FBOs, West Hangars) with surgical footprint-only exclusions leaving Gateway runways/taxiways/T-hangars and AEP pavement/taxisigns 100% intact.
+   - **11 LiDAR-measured KRNM Hero Buildings + Static CAL FIRE OV-10A Bronco (Air Attack 330)** (Control Tower, CAL FIRE Air Attack Base Phos-Chek tanks & canopy, `N409DF` OV-10A Bronco on its ramp pad, Classic Rotors Museum, FBOs, West Hangars) with surgical footprint-only exclusions leaving Gateway runways/taxiways/T-hangars and AEP pavement/taxisigns 100% intact.
 2. **`scenery_pack/SanDiego_VFR_Landmarks/` (Core — Safe for Everyone):**
    - **12 Non-Overlapping Hero San Diego TAC Landmarks** (zero conflict with custom `KSAN` or `KNZY`).
    - **`VFRForge` 4×4 km LiDAR LoD 2.2 Slice (UTC / La Jolla / UCSD)** — **5,719 reconstructed buildings** clamped to **10 m USGS 3DEP** Ortho4XP terrain, batched into 16 × 1 km² draw-call chunks.
