@@ -29,8 +29,13 @@ DSFTOOL = Path(r"E:\Ortho4XP\Utils\win\DSFTool.exe")
 M_PER_LAT = 110906.0
 M_PER_LON = 111320.0 * math.cos(math.radians(33.0392))
 
-# Load our 11 hero placements + Gateway inventory for surgical verification
+# Load our 11 hero building placements + 4 CAL FIRE static aircraft placements + Gateway inventory
 manifest = json.loads((DATA_DIR / "hero_manifest.json").read_text(encoding="utf-8"))
+fleet_path = DATA_DIR / "calfire_fleet_manifest.json"
+if fleet_path.exists():
+    fleet = json.loads(fleet_path.read_text(encoding="utf-8"))
+    manifest = manifest + fleet
+    print(f"[Manifest] Loaded {len(manifest) - len(fleet)} hero buildings + {len(fleet)} CAL FIRE static aircraft.")
 gw = json.loads((DATA_DIR / "gateway_krnm_inventory.json").read_text(encoding="utf-8"))
 
 # Exact footprint half-extents (in meters, E-W half_x, N-S half_y) for surgical exclusions
