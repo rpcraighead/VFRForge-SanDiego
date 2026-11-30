@@ -66,6 +66,13 @@ EXCLUSION_SPECS = [
     ("South FBO Hangar",      33.036755, -116.909500, 26.5, 21.0, True),
     # 11. South FBO Terminal: Gateway places 25x20x5.obj at (33.036821, -116.910108)
     ("South FBO Terminal",    33.036845, -116.910090, 24.5, 11.0, True),
+    # 12-16. Surgical Objects-only exclusions removing Gateway civilian aircraft on the CAL FIRE ramp
+    #        while leaving CAL FIRE OV-10A (330), S-2T (70/71), C-130H (122) & non-CAL-FIRE GA aircraft untouched
+    ("CAL FIRE Civ N Apron",  33.040804, -116.911229, 12.0, 12.0, False),
+    ("CAL FIRE Civ Pit N",    33.040237, -116.911292, 12.0, 12.0, False),
+    ("CAL FIRE Civ Pit S",    33.039952, -116.911294, 12.0, 12.0, False),
+    ("CAL FIRE Civ SE Apron", 33.039680, -116.910172, 12.0, 12.0, False),
+    ("CAL FIRE Ramp Guard",   33.040177, -116.910676, 12.0, 12.0, False),
 ]
 
 # Build Gateway Fence.fac LineStrings for safety intersection checking
