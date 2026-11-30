@@ -310,11 +310,13 @@ class HeroBuilder:
         # Small dark steel lamp fixture
         self.add_box(x, y, z, 0.45, 0.25, 0.22, "DARK_STEEL")
         # Normalize direction in Blender coords -> convert to XP12 (dx, dz, -dy) at export
+        # XP12 photometric lights MUST include 'cd' unit suffix (bare float = meters radius!!).
         v = Vector((dx, dy, dz)).normalized()
+        cd_spill = max(2500, min(6000, int(round(intensity * 0.42))))
         self.lights_param.append(("spot_params_sp_pm", x, y, z - 0.15,
-                                  [1.0, 0.90, 0.72, 1.0, intensity, v.x, v.y, v.z, width]))
-        self.lights_param.append(("apron_light_billboard", x, y, z - 0.10,
-                                  [v.x, v.y, v.z, 0.40, 0.65]))
+                                  [1.0, 0.90, 0.72, 1.0, cd_spill, v.x, v.y, v.z, max(0.65, width)]))
+        self.lights_param.append(("spot_params_bb_pm", x, y, z - 0.10,
+                                  [1.0, 0.90, 0.72, 1800, v.x, v.y, v.z, 0.40]))
 
     def add_obs_red(self, x, y, z, small=False):
         self.add_cylinder_v(x, y, z - 0.25, z, 0.04, 0.04, 6, "DARK_STEEL")
@@ -404,19 +406,25 @@ class HeroBuilder:
         for lname, bx, by, bz in self.lights_named:
             lines.append(f"LIGHT_NAMED {lname} {bx:.4f} {bz:.4f} {-by:.4f}")
 
-        # XP12 photometric ramp floodlights
+        # XP12 photometric ramp floodlights (candela 'cd' suffix required!)
         for pname, bx, by, bz, params in self.lights_param:
             if pname == "spot_params_sp_pm":
                 r, g, b, a, inten, dx, dy, dz, w = params
                 lines.append(
                     f"LIGHT_PARAM {pname} {bx:.4f} {bz:.4f} {-by:.4f} "
-                    f"{r:.3f} {g:.3f} {b:.3f} {a:.2f} {inten:.1f} {dx:.4f} {dz:.4f} {-dy:.4f} {w:.3f}"
+                    f"{r:.3f} {g:.3f} {b:.3f} {a:.2f} {int(round(inten))}cd {dx:.4f} {dz:.4f} {-dy:.4f} {w:.3f}"
+                )
+            elif pname == "spot_params_bb_pm":
+                r, g, b, inten, dx, dy, dz, w = params
+                lines.append(
+                    f"LIGHT_PARAM {pname} {bx:.4f} {bz:.4f} {-by:.4f} "
+                    f"{r:.3f} {g:.3f} {b:.3f} {int(round(inten))}cd {dx:.4f} {dz:.4f} {-dy:.4f} {w:.3f}"
                 )
             elif pname == "apron_light_billboard":
                 dx, dy, dz, w, inten = params
                 lines.append(
                     f"LIGHT_PARAM {pname} {bx:.4f} {bz:.4f} {-by:.4f} "
-                    f"{dx:.4f} {dz:.4f} {-dy:.4f} {w:.3f} {inten:.3f}"
+                    f"{dx:.4f} {dz:.4f} {-dy:.4f} {w:.3f} {int(round(inten))}cd"
                 )
 
         # Animated 12 RPM rotating civilian green/white airport beacon on Control Tower
