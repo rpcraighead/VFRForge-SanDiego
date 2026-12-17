@@ -3,7 +3,7 @@
 [![Validate VFRForge Scenery Pack](https://github.com/rpcraighead/VFRForge-SanDiego/actions/workflows/validate_scenery.yml/badge.svg)](https://github.com/rpcraighead/VFRForge-SanDiego/actions/workflows/validate_scenery.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Open-source, 100% clean-room **X-Plane 12** FAA TAC VFR landmarks (**16 hero models**) and automated **USGS 3DEP 1m LiDAR LoD 2.2** building generator (**VFRForge**), built by a CFI / SAR pilot & cybersecurity/AI engineer for real-world VFR pilots and designed to pair cleanly with **Ortho4XP 1.40 (XP12 water)** and **simHeaven X-World America**.
+Open-source, **X-Plane 12** FAA TAC VFR landmarks (**16 hero models**) and automated **USGS 3DEP 1m LiDAR LoD 2.2** building generator (**VFRForge**), built by a CFI / SAR pilot & cybersecurity/AI engineer for real-world VFR pilots and designed to pair cleanly with **Ortho4XP 1.40 (XP12 water)** and **simHeaven X-World America**.
 
 - **AI Coding Agent Playbook (Antigravity / Claude Code / Codex):** [docs/AI_AGENT_PROMPTS.md](docs/AI_AGENT_PROMPTS.md)
 - **X-Plane.org Community Launch Post:** [docs/XPLANE_ORG_FORUM_POST.md](docs/XPLANE_ORG_FORUM_POST.md)
@@ -11,6 +11,12 @@ Open-source, 100% clean-room **X-Plane 12** FAA TAC VFR landmarks (**16 hero mod
 - **Contributor & Clean-Room Guidelines:** [CONTRIBUTING.md](CONTRIBUTING.md) | [LICENSE](LICENSE) | [NOTICE](NOTICE)
 
 ---
+
+## Build pipeline and review
+
+Public elevation data and building footprints feed a mesh-generation step; landmark assets and terrain tiles are then packaged separately for X-Plane. Validate texture references and object formats before testing the result in a clean simulator install. An automated format check is not a license review or a visual acceptance test.
+
+Use AI tooling for implementation and repeatable checks. The maintainer should approve data sources and asset provenance, review the diff, and validate the scenery in the simulator before release. Record any third-party inputs and license obligations rather than treating generated assets as automatically clear for redistribution.
 
 ## Showcase (Blender 4.2 Cycles Renders — All 16 Hero Landmarks Included as `.blend` + XP12 OBJ8)
 
@@ -128,6 +134,6 @@ python tools/ortho4xp_10m_batch.py --ortho-dir "E:\Ortho4XP" --xp12-dir "C:\X-Pl
 
 ---
 
-## Strict Clean-Room & Zero-Copyright-Infringement Policy
+## Asset provenance and contribution policy
 
-All models, textures, and code in this repository are **100% original works licensed under Apache-2.0**. Public-domain **USGS 3DEP LiDAR** and **OpenStreetMap** geographic footprints are used strictly as real-world dimensional references. **Never** extract, convert, trace, or copy assets from MSFS, Orbx, Google Earth/Maps 3D photogrammetry, Apple Maps, or any commercial scenery pack. Every PR is automatically checked by GitHub Actions CI ([tools/validate_scenery.py](tools/validate_scenery.py)).
+Contribute only materials you have the right to distribute. Document each non-original input, its license, attribution, and the output it was used to produce. Follow the project license for original contributions. Public-domain **USGS 3DEP LiDAR** and **OpenStreetMap** geographic footprints are used strictly as real-world dimensional references. **Never** extract, convert, trace, or copy assets from MSFS, Orbx, Google Earth/Maps 3D photogrammetry, Apple Maps, or any commercial scenery pack. Every PR is automatically checked by GitHub Actions CI ([tools/validate_scenery.py](tools/validate_scenery.py)).
